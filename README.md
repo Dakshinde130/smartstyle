@@ -70,5 +70,4 @@ README.md
 
 ## License
 
-No license has been specified yet. Add one if you intend others to reuse this
-code.
+Released under the [MIT License](LICENSE).
