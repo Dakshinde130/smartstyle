@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartStyle — Family Wardrobe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #080c18;
+      --bg-mid: #0f1525;
+      --bg-card: #151c2e;
+      --bg-glass: rgba(18, 24, 40, 0.75);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f0ece4;
+      --text-secondary: rgba(240, 236, 228, 0.55);
+      --text-muted: rgba(240, 236, 228, 0.28);
+      --accent-gold: #e8b86d;
+      --accent-rose: #e8a0b4;
+      --accent-lavender: #b8a9e8;
+      --accent-mint: #7ec8a0;
+      --accent-sky: #7ab8d4;
+      --accent-coral: #e8886e;
+      --gradient-hero: linear-gradient(135deg, #e8b86d 0%, #e8a0b4 35%, #b8a9e8 70%, #7ab8d4 100%);
+      --gradient-cta: linear-gradient(135deg, #e8b86d 0%, #d4956b 50%, #c88070 100%);
+      --gradient-card: linear-gradient(180deg, rgba(232, 184, 109, 0.06) 0%, rgba(232, 160, 180, 0.03) 50%, transparent 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 30px rgba(232, 184, 109, 0.15), 0 0 60px rgba(232, 160, 180, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+      --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-ambient .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      animation: orbDrift 22s ease-in-out infinite;
+    }
+    .bg-ambient .orb:nth-child(1) {
+      width: 600px;
+      height: 600px;
+      background: rgba(232, 184, 109, 0.25);
+      top: -15%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+    .bg-ambient .orb:nth-child(2) {
+      width: 500px;
+      height: 500px;
+      background: rgba(184, 169, 232, 0.22);
+      top: 35%;
+      right: -12%;
+      animation-delay: -6s;
+      animation-duration: 20s;
+    }
+    .bg-ambient .orb:nth-child(3) {
+      width: 420px;
+      height: 420px;
+      background: rgba(232, 160, 180, 0.2);
+      bottom: -10%;
+      left: 20%;
+      animation-delay: -11s;
+      animation-duration: 25s;
+    }
+    .bg-ambient .orb:nth-child(4) {
+      width: 350px;
+      height: 350px;
+      background: rgba(122, 184, 212, 0.18);
+      top: 55%;
+      left: 45%;
+      animation-delay: -16s;
+      animation-duration: 19s;
+    }
+    .bg-ambient .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    @keyframes orbDrift {
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(40px, -25px) scale(1.06);
+      }
+      50% {
+        transform: translate(-20px, 35px) scale(0.94);
+      }
+      75% {
+        transform: translate(25px, 10px) scale(1.03);
+      }
+    }
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.5s ease;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-ring {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(255, 255, 255, 0.08);
+      border-top-color: var(--accent-gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .loader-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    #auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 36px 28px 30px;
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-logo .logo-icon {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .auth-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-style: italic;
+      font-weight: 700;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+    .auth-logo .tagline {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .auth-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      margin-bottom: 22px;
+      gap: 2px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all var(--transition-smooth);
+    }
+    .auth-tab.active {
+      background: rgba(232, 184, 109, 0.18);
+      color: var(--accent-gold);
+      box-shadow: 0 2px 10px rgba(232, 184, 109, 0.12);
+    }
+    .auth-step {
+      display: none;
+    }
+    .auth-step.active {
+      display: block;
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+    .auth-label {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      margin-top: 13px;
+    }
+    .auth-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      padding: 12px 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: all var(--transition-fast);
+      letter-spacing: 0.01em;
+    }
+    .auth-input:focus {
+      border-color: rgba(232, 184, 109, 0.5);
+      box-shadow: 0 0 0 4px rgba(232, 184, 109, 0.07);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .auth-input::placeholder {
+      color: var(--text-muted);
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      background: var(--gradient-cta);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1a1208;
+      box-shadow: 0 4px 20px rgba(232, 184, 109, 0.25);
+      transition: all var(--transition-smooth);
+      margin-top: 16px;
+    }
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232, 184, 109, 0.35);
+    }
+    .auth-btn:active {
+      transform: scale(0.98);
+    }
+    .auth-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .auth-info {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+    .auth-info a {
+      color: var(--accent-gold);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .otp-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .otp-box {
+      width: 44px;
+      height: 52px;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+    .otp-box:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 4px rgba(232, 184, 109, 0.1);
+    }
+    #prof-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #prof-screen.on {
+      display: flex;
+    }
+    .prof-container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 30px 26px;
+      animation: fadeSlideUp 0.4s ease forwards;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .prof-container h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .prof-container .prof-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 10px;
+    }
+    .member-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      position: relative;
+    }
+    .member-chip:hover {
+      background: rgba(232, 184, 109, 0.08);
+      border-color: rgba(232, 184, 109, 0.3);
+      transform: translateY(-2px);
+    }
+    .member-chip.active {
+      background: rgba(232, 184, 109, 0.14);
+      border-color: rgba(232, 184, 109, 0.5);
+      box-shadow: 0 0 20px rgba(232, 184, 109, 0.12);
+    }
+    .member-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .member-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .member-role {
+      font-size: 0.55rem;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .add-member-chip {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 100px;
+    }
+    .add-member-chip:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .add-member-chip .plus-icon {
+      font-size: 1.4rem;
+      opacity: 0.35;
+    }
+    .add-member-chip .add-label {
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .add-form-wrap {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-glass);
+      display: none;
+    }
+    .add-form-wrap.on {
+      display: block;
+      animation: fadeSlideUp 0.3s ease forwards;
+    }
+    .name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .role-opt {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 8px 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .role-opt:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .role-opt.selected {
+      border-color: rgba(232, 184, 109, 0.55);
+      background: rgba(232, 184, 109, 0.12);
+    }
+    .role-opt .role-icon {
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .role-opt .role-label {
+      font-size: 0.52rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .role-opt.selected .role-label {
+      color: var(--accent-gold);
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(232, 184, 109, 0.15);
+      border: 1px solid rgba(232, 184, 109, 0.3);
+      color: var(--accent-gold);
+      transition: all var(--transition-fast);
+    }
+    .btn-sm:hover {
+      background: rgba(232, 184, 109, 0.25);
+    }
+    .btn-sm.ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-glass);
+      color: var(--text-secondary);
+    }
+    .btn-enter {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      background: var(--gradient-cta);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1a1208;
+      box-shadow: 0 4px 20px rgba(232, 184, 109, 0.22);
+      transition: all var(--transition-smooth);
+      margin-top: 18px;
+    }
+    .btn-enter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232, 184, 109, 0.3);
+    }
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      padding: 0 16px;
+      margin-bottom: 8px;
+    }
+    .nav-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-full);
+      padding: 6px 6px 6px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand span {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 0.46rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      font-weight: 400;
+      margin-top: -1px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+    }
+    .nav-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      transition: all var(--transition-smooth);
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-btn.active {
+      color: #1a1208;
+      background: var(--accent-gold);
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(232, 184, 109, 0.25);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-full);
+      padding: 5px 14px 5px 6px;
+      cursor: pointer;
+      transition: all var(--transition-smooth);
+    }
+    .profile-pill:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+    }
+    .profile-pill .pp-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      background: rgba(232, 184, 109, 0.15);
+    }
+    .profile-pill .pp-name {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .badge-count {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+    .badge-count strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 100px;
+      flex: 1;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+      animation: fadeSlideUp 0.4s ease forwards;
+    }
+    .page-header {
+      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      font-style: italic;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .btn-primary {
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      padding: 10px 22px;
+      transition: all var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--gradient-cta);
+      color: #1a1208;
+      box-shadow: 0 3px 14px rgba(232, 184, 109, 0.2);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(232, 184, 109, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-ghost-sm {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--text-secondary);
+      border-radius: var(--radius-full);
+      padding: 7px 16px;
+      font-size: 0.62rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .btn-ghost-sm:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+    }
+    .pill.active {
+      background: rgba(232, 184, 109, 0.18);
+      border-color: rgba(232, 184, 109, 0.4);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .gender-bar {
+      display: flex;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+    .gender-tab {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: transparent;
+      transition: all var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .gender-tab:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .gender-tab.active {
+      background: var(--accent-gold);
+      color: #1a1208;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(232, 184, 109, 0.2);
+    }
+    .wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media(min-width:550px) {
+      .wardrobe-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media(min-width:860px) {
+      .wardrobe-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .item-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-smooth);
+      animation: fadeSlideUp 0.4s ease both;
+      cursor: default;
+    }
+    .item-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: var(--border-strong);
+    }
+    .item-card .card-img-wrap {
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .item-card .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .item-card:hover .card-img-wrap img {
+      transform: scale(1.07);
+    }
+    .item-card .card-body {
+      padding: 10px 13px 13px;
+      background: var(--bg-glass);
+    }
+    .item-card .card-name {
+      font-weight: 600;
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-card .delete-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: all var(--transition-fast);
+      color: #fff;
+      z-index: 2;
+    }
+    .item-card:hover .delete-btn {
+      opacity: 1;
+    }
+    .item-card .delete-btn:hover {
+      background: rgba(220, 38, 38, 0.8);
+      border-color: rgba(255, 80, 80, 0.5);
+      transform: scale(1.1);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      margin-right: 3px;
+      margin-bottom: 3px;
+    }
+    .tag-top {
+      background: rgba(232, 160, 180, 0.15);
+      color: #e8a0b4;
+    }
+    .tag-bottom {
+      background: rgba(122, 184, 212, 0.15);
+      color: #7ab8d4;
+    }
+    .tag-foot {
+      background: rgba(126, 200, 160, 0.15);
+      color: #7ec8a0;
+    }
+    .tag-full {
+      background: rgba(184, 169, 232, 0.15);
+      color: #b8a9e8;
+    }
+    .tag-outer {
+      background: rgba(232, 136, 110, 0.15);
+      color: #e8886e;
+    }
+    .tag-acc {
+      background: rgba(232, 184, 109, 0.15);
+      color: #e8b86d;
+    }
+    .tag-occ {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 50px 24px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border-glass);
+      border-radius: var(--radius-xl);
+    }
+    .empty-state .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      background: rgba(232, 184, 109, 0.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .empty-state p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(4, 6, 14, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.on {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 24px 22px;
+      animation: fadeSlideUp 0.3s ease forwards;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+    .modal-close:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+    }
+    .upload-zone {
+      border: 2px dashed rgba(232, 184, 109, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 24px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(232, 184, 109, 0.03);
+      transition: all var(--transition-smooth);
+      margin-bottom: 14px;
+    }
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      border-color: rgba(232, 184, 109, 0.6);
+      background: rgba(232, 184, 109, 0.07);
+    }
+    .upload-zone p {
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+    }
+    .upload-zone small {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: block;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+    .form-select,
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 10px 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+    .form-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e8b86d'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+    .form-select option,
+    .form-select optgroup {
+      background: #151c2e;
+      color: #fff;
+    }
+    .form-select:focus,
+    .form-input:focus {
+      border-color: rgba(232, 184, 109, 0.5);
+      box-shadow: 0 0 0 4px rgba(232, 184, 109, 0.06);
+    }
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+    .btn-save {
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      background: var(--gradient-cta);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1a1208;
+      box-shadow: 0 4px 18px rgba(232, 184, 109, 0.2);
+      transition: all var(--transition-smooth);
+      margin-top: 14px;
+    }
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232, 184, 109, 0.3);
+    }
+    .btn-save:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .outfit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .slot-label {
+      font-size: 0.53rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .outfit-slot {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .outfit-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .outfit-slot .slot-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 12, 24, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 8px 10px;
+    }
+    .outfit-slot .slot-info .sn {
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .empty-slot {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-lg);
+      border: 2px dashed rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+    .empty-slot span {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .info-bar {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .shuffle-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-shuffle {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #1a1208;
+      background: var(--gradient-cta);
+      border: none;
+      cursor: pointer;
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 4px 18px rgba(232, 184, 109, 0.25);
+      transition: all var(--transition-smooth);
+      letter-spacing: 0.02em;
+    }
+    .btn-shuffle:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(232, 184, 109, 0.35);
+    }
+    .btn-shuffle:active {
+      transform: scale(0.96);
+    }
+    .btn-heart {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #e8a0b4;
+      background: rgba(232, 160, 180, 0.1);
+      border: 1px solid rgba(232, 160, 180, 0.25);
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      transition: all var(--transition-smooth);
+    }
+    .btn-heart:hover {
+      background: rgba(232, 160, 180, 0.2);
+      border-color: rgba(232, 160, 180, 0.45);
+    }
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .couple-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .couple-outfit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .couple-slot {
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .couple-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media(min-width:540px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media(min-width:870px) {
+      .lookbook-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .look-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-smooth);
+      animation: fadeSlideUp 0.4s ease both;
+    }
+    .look-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+    .look-card .look-imgs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 160px;
+      overflow: hidden;
+    }
+    .look-card .look-imgs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .look-card:hover .look-imgs img {
+      transform: scale(1.05);
+    }
+    .look-card .look-imgs img:nth-child(2) {
+      border-left: 2px solid rgba(255, 255, 255, 0.06);
+      border-right: 2px solid rgba(255, 255, 255, 0.06);
+    }
+    .look-card .look-footer {
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(8, 12, 24, 0.4);
+    }
+    .look-card .look-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .look-card .look-sub {
+      font-size: 0.54rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .btn-remove-sm {
+      font-size: 0.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      color: rgba(255, 150, 150, 0.6);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-remove-sm:hover {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(220, 38, 38, 0.4);
+      color: #fca5a5;
+    }
+    .mode-badge {
+      display: inline-block;
+      font-size: 0.48rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      margin-right: 4px;
+    }
+    .mode-twin {
+      background: rgba(232, 160, 180, 0.15);
+      color: #e8a0b4;
+    }
+    .mode-contrast {
+      background: rgba(122, 184, 212, 0.15);
+      color: #7ab8d4;
+    }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(232, 184, 109, 0.3);
+      color: var(--accent-gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition-smooth);
+      z-index: 9999;
+      font-weight: 500;
+    }
+    #toast.on {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    <div class="grain"></div>
+  </div>
+  <div id="loading-overlay">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Loading SmartStyle…</p>
+  </div>
+  <div id="app">
+    <!-- PROFILE SCREEN -->
+    <div id="prof-screen">
+      <div class="prof-container">
+        <h2>Set up your wardrobe</h2>
+        <p class="prof-sub" id="fam-name-display">Local-only storage in this browser</p>
+        <label class="auth-label">Household Name</label>
+        <input class="auth-input" id="household-name-input" type="text" placeholder="My SmartStyle Wardrobe"/>
+        <button class="btn-sm" style="margin-top:10px;" onclick="saveHouseholdName()">Save Name</button>
+        <h2 style="margin-top:18px; font-size:1.15rem;">Who's dressing up today?</h2>
+        <p class="prof-sub">Pick a profile or add a new one.</p>
+        <div class="member-grid" id="member-grid"></div>
+        <div class="add-form-wrap" id="add-form-wrap">
+          <p style="font-size:0.64rem;color:var(--text-muted);margin-bottom:12px;">Add a family member</p>
+          <div class="name-row">
+            <div><label class="auth-label">First Name</label><input class="auth-input" id="mem-name" type="text" placeholder="Name"/></div>
+            <div><label class="auth-label">Nickname</label><input class="auth-input" id="mem-nick" type="text" placeholder="Optional"/></div>
+          </div>
+          <label class="auth-label">Role</label>
+          <div class="role-grid">
+            <div class="role-opt" onclick="setRole('Man',this)"><span class="role-icon">👔</span><span class="role-label">Man</span></div>
+            <div class="role-opt" onclick="setRole('Woman',this)"><span class="role-icon">👗</span><span class="role-label">Woman</span></div>
+            <div class="role-opt" onclick="setRole('Boy',this)"><span class="role-icon">🧒</span><span class="role-label">Boy</span></div>
+            <div class="role-opt" onclick="setRole('Girl',this)"><span class="role-icon">👧</span><span class="role-label">Girl</span></div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:12px;">
+            <button class="btn-sm" onclick="saveMember()">Add Member</button>
+            <button class="btn-sm ghost" onclick="toggleAddForm()">Cancel</button>
+          </div>
+        </div>
+        <button class="btn-enter" onclick="enterApp()">Enter Wardrobe →</button>
+        <p style="font-size:0.58rem;color:var(--text-muted);text-align:center;margin-top:12px;">
+          <span style="cursor:pointer;text-decoration:underline;" onclick="resetStandaloneData()">Reset local data</span>
+        </p>
+      </div>
+    </div>
+    <!-- MAIN APP -->
+    <div id="main-app" style="display:none;">
+      <header>
+        <div class="nav-shell">
+          <div class="brand">SmartStyle<span>Family Wardrobe</span></div>
+          <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="navigate('closet')">Closet</button>
+            <button class="nav-btn" onclick="navigate('shuffle')">Shuffle</button>
+            <button class="nav-btn" onclick="navigate('lookbook')">Lookbook</button>
+          </nav>
+          <div class="nav-right">
+            <div class="profile-pill" onclick="showProf()">
+              <div class="pp-avatar" id="header-avatar">👤</div>
+              <span class="pp-name" id="header-name">Profile</span>
+            </div>
+            <div class="badge-count"><strong id="item-count-badge">0</strong> items</div>
+          </div>
+        </div>
+      </header>
+      <main>
+        <!-- CLOSET PAGE -->
+        <section id="page-closet" class="page active">
+          <div class="page-header">
+            <div><h2 class="page-title">The Digital Closet</h2></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-primary btn-outline btn-ghost-sm" onclick="seedDemo()">✦ Seed Demo</button>
+              <button class="btn-primary btn-gold" onclick="openModal()">+ Add Item</button>
+            </div>
+          </div>
+          <div class="gender-bar" id="closet-gender-bar">
+            <button class="gender-tab active" onclick="setClosetGender('Men',this)">👔 Men</button>
+            <button class="gender-tab" onclick="setClosetGender('Women',this)">👗 Women</button>
+            <button class="gender-tab" onclick="setClosetGender('Boys',this)">🧒 Boys</button>
+            <button class="gender-tab" onclick="setClosetGender('Girls',this)">👧 Girls</button>
+          </div>
+          <div class="pill-bar" id="filter-bar">
+            <button class="pill active" onclick="setFilter('All',this)">All</button>
+            <button class="pill" onclick="setFilter('Casual',this)">Casual</button>
+            <button class="pill" onclick="setFilter('Formal',this)">Formal</button>
+            <button class="pill" onclick="setFilter('Work',this)">Work</button>
+            <button class="pill" onclick="setFilter('Party',this)">Party</button>
+            <button class="pill" onclick="setFilter('Sport',this)">Sport</button>
+            <button class="pill" onclick="setFilter('Date',this)">Date</button>
+            <button class="pill" onclick="setFilter('Outdoor',this)">Outdoor</button>
+            <button class="pill" onclick="setFilter('Wedding',this)">Wedding</button>
+            <button class="pill" onclick="setFilter('Travel',this)">Travel</button>
+          </div>
+          <div id="closet-empty" class="empty-state" style="display:none;">
+            <div class="empty-icon">👔</div>
+            <h3>This section is empty.</h3><p>Add items or use Seed Demo.</p>
+          </div>
+          <div id="wardrobe-grid" class="wardrobe-grid"></div>
+        </section>
+        <!-- SHUFFLE PAGE -->
+        <section id="page-shuffle" class="page">
+          <div class="page-header"><div><h2 class="page-title">Style Generator</h2></div></div>
+          <div class="pill-bar" id="mode-bar">
+            <button class="pill active" onclick="setMode('solo',this)">👤 Solo Outfit</button>
+            <button class="pill" onclick="setMode('twin',this)">💞 Couple Twinning</button>
+            <button class="pill" onclick="setMode('contrast',this)">⚡ Couple Contrast</button>
+          </div>
+          <div id="solo-controls">
+            <div style="margin-bottom:14px;">
+              <p style="font-size:0.53rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Gender Profile</p>
+              <div class="gender-bar" id="shuffle-gender-bar">
+                <button class="gender-tab active" onclick="setShuffleGender('Men',this)">👔 Men</button>
+                <button class="gender-tab" onclick="setShuffleGender('Women',this)">👗 Women</button>
+                <button class="gender-tab" onclick="setShuffleGender('Boys',this)">🧒 Boys</button>
+                <button class="gender-tab" onclick="setShuffleGender('Girls',this)">👧 Girls</button>
+              </div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <p style="font-size:0.53rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Occasion</p>
+              <div class="pill-bar" id="occ-bar">
+                <button class="pill active" onclick="setOccasion('Casual',this)">Casual</button>
+                <button class="pill" onclick="setOccasion('Formal',this)">Formal</button>
+                <button class="pill" onclick="setOccasion('Work',this)">Work</button>
+                <button class="pill" onclick="setOccasion('Party',this)">Party</button>
+                <button class="pill" onclick="setOccasion('Sport',this)">Sport</button>
+                <button class="pill" onclick="setOccasion('Date',this)">Date</button>
+                <button class="pill" onclick="setOccasion('Outdoor',this)">Outdoor</button>
+                <button class="pill" onclick="setOccasion('Wedding',this)">Wedding</button>
+                <button class="pill" onclick="setOccasion('Travel',this)">Travel</button>
+              </div>
+            </div>
+            <div class="outfit-grid" id="outfit-slots"></div>
+            <div class="info-bar" id="outfit-info" style="display:none;"><div id="outfit-tags" style="display:flex;gap:5px;flex-wrap:wrap;"></div></div>
+            <div class="shuffle-actions">
+              <button class="btn-shuffle" id="shuffle-btn" onclick="doShuffle()">Shuffle Outfit ↻</button>
+              <button class="btn-heart" id="heart-btn" onclick="saveOutfit()" style="display:none;">
+                <svg id="heart-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                Save Look
+              </button>
+            </div>
+            <div id="shuffle-empty" class="empty-state" style="display:none;margin-top:18px;">
+              <div class="empty-icon">⚠️</div>
+              <h3>Not enough pieces.</h3><p id="shuffle-empty-msg">Add items for this occasion &amp; gender.</p>
+            </div>
+          </div>
+          <div id="couple-controls" style="display:none;">
+            <div style="margin-bottom:12px;">
+              <p style="font-size:0.53rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Occasion for Both</p>
+              <div class="pill-bar" id="cp-occ-bar">
+                <button class="pill active" onclick="setCpOccasion('Casual',this)">Casual</button>
+                <button class="pill" onclick="setCpOccasion('Formal',this)">Formal</button>
+                <button class="pill" onclick="setCpOccasion('Party',this)">Party</button>
+                <button class="pill" onclick="setCpOccasion('Date',this)">Date</button>
+                <button class="pill" onclick="setCpOccasion('Wedding',this)">Wedding</button>
+                <button class="pill" onclick="setCpOccasion('Outdoor',this)">Outdoor</button>
+                <button class="pill" onclick="setCpOccasion('Travel',this)">Travel</button>
+              </div>
+            </div>
+            <div class="couple-grid">
+              <div><div class="couple-label">👔 His Look</div><div class="couple-outfit-grid" id="his-slots"></div></div>
+              <div><div class="couple-label">👗 Her Look</div><div class="couple-outfit-grid" id="her-slots"></div></div>
+            </div>
+            <div class="info-bar" id="cp-info" style="display:none;"><div id="cp-tags" style="display:flex;gap:5px;flex-wrap:wrap;"></div></div>
+            <div class="shuffle-actions">
+              <button class="btn-shuffle" id="cp-shuffle-btn" onclick="doCpShuffle()">Shuffle Both ↻</button>
+              <button class="btn-heart" id="cp-heart-btn" onclick="saveCpOutfit()" style="display:none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                Save Couple Look
+              </button>
+            </div>
+            <div id="cp-empty" class="empty-state" style="display:none;margin-top:16px;">
+              <div class="empty-icon">💞</div>
+              <h3>Need items for both.</h3><p id="cp-empty-msg">Add Men's and Women's items for this occasion.</p>
+            </div>
+          </div>
+        </section>
+        <!-- LOOKBOOK PAGE -->
+        <section id="page-lookbook" class="page">
+          <div class="page-header">
+            <div><h2 class="page-title">The Lookbook</h2></div>
+            <span id="lookbook-count" style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:rgba(255,255,255,0.08);">0</span>
+          </div>
+          <div class="pill-bar">
+            <button class="pill active" onclick="setLookbookTab('solo',this)">Solo Looks</button>
+            <button class="pill" onclick="setLookbookTab('couple',this)">Couple Looks</button>
+          </div>
+          <div id="lb-solo-section">
+            <div id="lb-solo-empty" class="empty-state"><div class="empty-icon">♥</div><h3>No saved looks yet.</h3><p>Heart an outfit on the Shuffle page.</p></div>
+            <div id="lb-solo-grid" class="lookbook-grid"></div>
+          </div>
+          <div id="lb-couple-section" style="display:none;">
+            <div id="lb-couple-empty" class="empty-state"><div class="empty-icon">💞</div><h3>No couple looks saved.</h3><p>Use Couple mode on Shuffle.</p></div>
+            <div id="lb-couple-grid" class="lookbook-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">Add to Closet <button class="modal-close" onclick="closeModal(null,true)">×</button></div>
+      <div class="upload-zone" id="upload-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave()" ondrop="handleDrop(event)" onclick="document.getElementById('file-input').click()">
+        <div id="upload-preview" style="display:none;"><img id="preview-img" src="" alt="" style="max-height:90px;margin:0 auto 8px;display:block;border-radius:8px;object-fit:contain;"/><p id="preview-name" style="font-size:0.6rem;color:var(--accent-gold);letter-spacing:0.05em;"></p></div>
+        <div id="upload-placeholder"><p>Drop photo here or tap to browse</p><small>JPG, PNG, WEBP — saved in this browser</small></div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none;" onchange="handleFileSelect(event)"/>
+      <label class="form-label">Gender</label>
+      <select class="form-select" id="item-gender"><option value="">Select gender</option><option>Men</option><option>Women</option><option>Boys</option><option>Girls</option></select>
+      <label class="form-label">Category</label>
+      <select class="form-select" id="item-category">
+        <option value="">Select category</option>
+        <optgroup label="Tops"><option>Top</option><option>Shirt</option><option>Sweater</option><option>Hoodie</option></optgroup>
+        <optgroup label="Outerwear"><option>Jacket</option><option>Coat</option></optgroup>
+        <optgroup label="Bottoms"><option>Bottom</option><option>Jeans</option><option>Shorts</option><option>Skirt</option><option>Leggings</option></optgroup>
+        <optgroup label="Full Looks"><option>Dress</option><option>Saree</option><option>Kurta</option><option>Suit</option><option>Jumpsuit</option></optgroup>
+        <optgroup label="Footwear"><option>Footwear</option><option>Heels</option><option>Sandals</option><option>Boots</option></optgroup>
+        <optgroup label="Accessories"><option>Bag</option><option>Watch</option><option>Hat</option></optgroup>
+      </select>
+      <label class="form-label">Occasion</label>
+      <select class="form-select" id="item-occasion"><option value="">Select occasion</option><option>Casual</option><option>Formal</option><option>Work</option><option>Party</option><option>Sport</option><option>Date</option><option>Outdoor</option><option>Wedding</option><option>Travel</option></select>
+      <label class="form-label">Item Name <span style="font-size:0.48rem;opacity:0.4;">(optional)</span></label>
+      <input class="form-input" id="item-name" type="text" placeholder="e.g. Black Linen Blazer"/>
+      <button class="btn-save" id="save-item-btn" onclick="saveItem()">Save to Closet →</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'smartstyle_standalone_v1';
+    const LEGACY_KEYS = ['ss_ward_v3', 'ss_lbook_v3', 'ss_auth', 'ss_fam', 'ss_actm'];
+    const AM_KEY = 'ss_active_member_id';
+    const DEFAULT_STATE = {
+      householdName: 'SmartStyle Wardrobe',
+      members: [],
+      activeMemberId: null,
+      wardrobe: [],
+      lookbook: [],
+    };
+
+    // ══════════ CATEGORY TYPE MAP ══════════
+    const CAT_TYPE_MAP = {
+      Top: 'top', Shirt: 'top', Sweater: 'top', Hoodie: 'top',
+      Jacket: 'outer', Coat: 'outer',
+      Bottom: 'bottom', Jeans: 'bottom', Shorts: 'bottom', Skirt: 'bottom', Leggings: 'bottom',
+      Dress: 'full', Saree: 'full', Kurta: 'full', Suit: 'full', Jumpsuit: 'full',
+      Footwear: 'foot', Heels: 'foot', Sandals: 'foot', Boots: 'foot',
+      Bag: 'acc', Watch: 'acc', Hat: 'acc'
+    };
+
+    // ══════════ APP STATE ══════════
+    let appState = loadState();
+    let activeMember = null;
+    let previewImage = null, previewFile = null;
+    let currentOutfit = null, currentCpOutfit = null;
+    let selectedOccasion = 'Casual', selectedCpOccasion = 'Casual';
+    let closetGender = 'Men', shuffleGender = 'Men';
+    let currentFilter = 'All';
+    let outfitMode = 'solo', lookbookTab = 'solo';
+    let pendingRole = null;
+
+    function loadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        return {
+          ...DEFAULT_STATE,
+          ...(parsed || {}),
+          members: Array.isArray(parsed?.members) ? parsed.members : [],
+          wardrobe: Array.isArray(parsed?.wardrobe) ? parsed.wardrobe : [],
+          lookbook: Array.isArray(parsed?.lookbook) ? parsed.lookbook : [],
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function syncActiveMember() {
+      activeMember = appState.members.find(member => member.id === appState.activeMemberId) || null;
+      if (activeMember) localStorage.setItem(AM_KEY, activeMember.id);
+      else localStorage.removeItem(AM_KEY);
+      return activeMember;
+    }
+
+    function getFamily() {
+      return { id: 'local-family', family_name: appState.householdName || DEFAULT_STATE.householdName };
+    }
+
+    async function createFamily(familyName) {
+      appState.householdName = familyName.trim() || DEFAULT_STATE.householdName;
+      saveState();
+      return getFamily();
+    }
+
+    async function getMembers() {
+      return [...appState.members].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    }
+
+    async function addMember(name, displayName, role) {
+      const member = {
+        id: crypto.randomUUID(),
+        name,
+        display_name: displayName,
+        role,
+        created_at: new Date().toISOString(),
+      };
+      appState.members.push(member);
+      appState.activeMemberId = member.id;
+      saveState();
+      syncActiveMember();
+      return member;
+    }
+
+    function normalizeItem(row) {
+      return {
+        id: row.id,
+        name: row.name,
+        gender: row.gender,
+        category: row.category,
+        catType: row.cat_type ?? row.catType,
+        occasion: row.occasion,
+        color: row.color,
+        image: row.image_url ?? row.image,
+        storagePath: row.storage_path ?? row.storagePath ?? null,
+        createdAt: row.created_at ?? row.createdAt,
+      };
+    }
+
+    async function getWardrobe() {
+      return [...appState.wardrobe]
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .map(normalizeItem);
+    }
+
+    async function addWardrobeItem(item) {
+      const record = {
+        ...item,
+        id: crypto.randomUUID(),
+        created_at: new Date().toISOString(),
+      };
+      appState.wardrobe.push(record);
+      saveState();
+      return normalizeItem(record);
+    }
+
+    async function deleteWardrobeItem(itemId) {
+      appState.wardrobe = appState.wardrobe.filter(item => item.id !== itemId);
+      saveState();
+    }
+
+    async function getLookbook() {
+      return [...appState.lookbook].sort((a, b) => new Date(b.saved_at) - new Date(a.saved_at));
+    }
+
+    async function saveOutfitToDB(record) {
+      const entry = {
+        ...record,
+        id: crypto.randomUUID(),
+        saved_at: new Date().toISOString(),
+      };
+      appState.lookbook.push(entry);
+      saveState();
+      return entry;
+    }
+
+    async function deleteOutfitFromDB(id) {
+      appState.lookbook = appState.lookbook.filter(item => item.id !== id);
+      saveState();
+    }
+
+    async function uploadImage(file) {
+      const originalDataUrl = await readAsDataUrl(file);
+      if (file.type === 'image/svg+xml') {
+        return { url: originalDataUrl, path: null };
+      }
+      try {
+        const image = await loadImage(originalDataUrl);
+        const maxSize = 1200;
+        let width = image.width;
+        let height = image.height;
+        const scale = Math.min(maxSize / width, maxSize / height, 1);
+        width = Math.max(1, Math.round(width * scale));
+        height = Math.max(1, Math.round(height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0, width, height);
+        return { url: canvas.toDataURL('image/webp', 0.86), path: null };
+      } catch (error) {
+        console.warn('Image compression failed, keeping original file.', error);
+        return { url: originalDataUrl, path: null };
+      }
+    }
+
+    function readAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = src;
+      });
+    }
+
+    // ══════════ PROFILE ══════════
+    async function saveHouseholdName() {
+      const input = document.getElementById('household-name-input');
+      const name = input.value.trim();
+      if (!name) {
+        toast('Enter a household name.');
+        return;
+      }
+      appState.householdName = name;
+      saveState();
+      document.getElementById('fam-name-display').textContent = name;
+      toast('Household name saved.');
+    }
+
+    async function showProf() {
+      document.getElementById('main-app').style.display = 'none';
+      document.getElementById('prof-screen').classList.add('on');
+      const fam = getFamily();
+      document.getElementById('fam-name-display').textContent = fam.family_name;
+      document.getElementById('household-name-input').value = fam.family_name;
+      await renderMemberGrid();
+    }
+
+    async function renderMemberGrid() {
+      syncActiveMember();
+      const members = await getMembers();
+      const savedId = appState.activeMemberId;
+      const ROLE_EMOJI = { Man: '👔', Woman: '👗', Boy: '🧒', Girl: '👧' };
+      const ROLE_COLOR = { Man: 'rgba(122,184,212,0.15)', Woman: 'rgba(232,160,180,0.15)', Boy: 'rgba(126,200,160,0.15)', Girl: 'rgba(232,184,109,0.15)' };
+      const memberMarkup = members.map(member => `
+          <div class="member-chip ${savedId === member.id ? 'active' : ''}" onclick="selectMember('${member.id}')">
+            <div class="member-avatar" style="background:${ROLE_COLOR[member.role] || 'rgba(255,255,255,0.05)'};">${ROLE_EMOJI[member.role] || '👤'}</div>
+            <p class="member-name">${member.display_name}</p><p class="member-role">${member.role || 'Member'}</p>
+          </div>`).join('');
+      document.getElementById('member-grid').innerHTML = `${memberMarkup}<div class="add-member-chip" onclick="toggleAddForm()"><div class="plus-icon">＋</div><div class="add-label">Add Member</div></div>`;
+    }
+
+    async function selectMember(id) {
+      const members = await getMembers();
+      const member = members.find(entry => entry.id === id);
+      if (!member) return;
+      appState.activeMemberId = id;
+      saveState();
+      syncActiveMember();
+      await renderMemberGrid();
+      updateHeader();
+    }
+
+    function toggleAddForm() {
+      const form = document.getElementById('add-form-wrap');
+      form.classList.toggle('on');
+      pendingRole = null;
+      document.querySelectorAll('.role-opt').forEach(role => role.classList.remove('selected'));
+    }
+
+    function setRole(role, element) {
+      pendingRole = role;
+      document.querySelectorAll('.role-opt').forEach(option => option.classList.remove('selected'));
+      element.classList.add('selected');
+    }
+
+    async function saveMember() {
+      const name = document.getElementById('mem-name').value.trim();
+      const nickname = document.getElementById('mem-nick').value.trim();
+      if (!name) { toast('Enter a name.'); return; }
+      if (!pendingRole) { toast('Select a role.'); return; }
+      try {
+        const member = await addMember(name, nickname || name, pendingRole);
+        appState.activeMemberId = member.id;
+        saveState();
+        document.getElementById('mem-name').value = '';
+        document.getElementById('mem-nick').value = '';
+        toggleAddForm();
+        await renderMemberGrid();
+        toast('✦ ' + member.display_name + ' added!');
+      } catch (error) {
+        console.error(error);
+        toast('Error saving member.');
+      }
+    }
+
+    async function enterApp() {
+      const members = await getMembers();
+      if (!members.length) {
+        toast('Add a family member first.');
+        return;
+      }
+      if (!activeMember) {
+        appState.activeMemberId = appState.activeMemberId || members[0].id;
+        saveState();
+        syncActiveMember();
+      }
+      document.getElementById('prof-screen').classList.remove('on');
+      document.getElementById('main-app').style.display = 'block';
+      updateHeader();
+      await refreshWardrobe();
+      await updateItemCount();
+      await updateLookbookCount();
+      resetSlots();
+      resetCpSlots();
+      const roleGenderMap = { Man: 'Men', Woman: 'Women', Boy: 'Boys', Girl: 'Girls' };
+      const gender = roleGenderMap[activeMember.role] || 'Men';
+      closetGender = gender;
+      shuffleGender = gender;
+      syncGenderTabs(gender);
+      await migrateLegacyData();
+    }
+
+    function resetStandaloneData() {
+      if (!confirm('Clear all SmartStyle data stored in this browser?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      LEGACY_KEYS.forEach(key => localStorage.removeItem(key));
+      localStorage.removeItem(AM_KEY);
+      appState = loadState();
+      activeMember = null;
+      previewImage = null;
+      previewFile = null;
+      currentOutfit = null;
+      currentCpOutfit = null;
+      showProf();
+      toast('Local data cleared.');
+    }
+
+    function updateHeader() {
+      if (!activeMember) return;
+      const ROLE_EMOJI = { Man: '👔', Woman: '👗', Boy: '🧒', Girl: '👧' };
+      document.getElementById('header-avatar').textContent = ROLE_EMOJI[activeMember.role] || '👤';
+      document.getElementById('header-name').textContent = activeMember.display_name || 'Profile';
+    }
+
+    // ══════════ NAVIGATION ══════════
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(section => section.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(button => {
+        if (button.textContent.toLowerCase().includes(page)) button.classList.add('active');
+      });
+      if (page === 'closet') refreshWardrobe();
+      if (page === 'shuffle') resetSlots();
+      if (page === 'lookbook') renderLookbook();
+    }
+
+    // ══════════ MODAL ══════════
+    function openModal() { resetModal(); document.getElementById('modal').classList.add('on'); }
+    function closeModal(event, force) {
+      if (force || (event && event.target === document.getElementById('modal'))) {
+        document.getElementById('modal').classList.remove('on');
+        resetModal();
+      }
+    }
+    function resetModal() {
+      previewImage = null;
+      previewFile = null;
+      ['item-gender', 'item-category', 'item-occasion'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('item-name').value = '';
+      document.getElementById('upload-preview').style.display = 'none';
+      document.getElementById('upload-placeholder').style.display = 'block';
+    }
+    function handleDragOver(event) { event.preventDefault(); document.getElementById('upload-zone').classList.add('drag-over'); }
+    function handleDragLeave() { document.getElementById('upload-zone').classList.remove('drag-over'); }
+    function handleDrop(event) { event.preventDefault(); document.getElementById('upload-zone').classList.remove('drag-over'); const file = event.dataTransfer.files[0]; if (file) processFile(file); }
+    function handleFileSelect(event) { const file = event.target.files[0]; if (file) processFile(file); }
+    function processFile(file) {
+      if (!file.type.startsWith('image/')) { toast('Image files only.'); return; }
+      if (file.size > 6 * 1024 * 1024) { toast('Max file size is 6MB.'); return; }
+      previewFile = file;
+      const reader = new FileReader();
+      reader.onload = event => {
+        previewImage = event.target.result;
+        document.getElementById('preview-img').src = event.target.result;
+        document.getElementById('preview-name').textContent = file.name;
+        document.getElementById('upload-preview').style.display = 'block';
+        document.getElementById('upload-placeholder').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+    async function saveItem() {
+      const gender = document.getElementById('item-gender').value;
+      const category = document.getElementById('item-category').value;
+      const occasion = document.getElementById('item-occasion').value;
+      const name = document.getElementById('item-name').value.trim();
+      if (!previewFile) { toast('Add an image first.'); return; }
+      if (!gender || !category || !occasion) { toast('Fill all required fields.'); return; }
+      const button = document.getElementById('save-item-btn');
+      button.disabled = true;
+      button.textContent = 'Uploading…';
+      try {
+        const { url } = await uploadImage(previewFile);
+        button.textContent = 'Saving…';
+        const colors = ['Neutral', 'Dark', 'Bright', 'Pattern'];
+        await addWardrobeItem({
+          name: name || category,
+          gender,
+          category,
+          cat_type: CAT_TYPE_MAP[category] || 'top',
+          occasion,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          image_url: url,
+          storage_path: null,
+        });
+        closeModal(null, true);
+        await refreshWardrobe();
+        await updateItemCount();
+        toast('✦ "' + (name || category) + '" added to ' + gender + "'s closet");
+      } catch (error) {
+        toast('Error: ' + error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Save to Closet →';
+      }
+    }
+    async function deleteItem(id) { try { await deleteWardrobeItem(id); await refreshWardrobe(); await updateItemCount(); toast('Item removed.'); } catch (error) { toast('Error removing item.'); } }
+
+    // ══════════ TAG CLASS ══════════
+    function tagClass(value) {
+      const map = { Top: 'tag-top', Shirt: 'tag-top', Sweater: 'tag-top', Hoodie: 'tag-top', Jacket: 'tag-outer', Coat: 'tag-outer', Bottom: 'tag-bottom', Jeans: 'tag-bottom', Shorts: 'tag-bottom', Skirt: 'tag-bottom', Leggings: 'tag-bottom', Dress: 'tag-full', Saree: 'tag-full', Kurta: 'tag-full', Suit: 'tag-full', Jumpsuit: 'tag-full', Footwear: 'tag-foot', Heels: 'tag-foot', Sandals: 'tag-foot', Boots: 'tag-foot', Bag: 'tag-acc', Watch: 'tag-acc', Hat: 'tag-acc' };
+      return map[value] || 'tag-occ';
+    }
+
+    // ══════════ WARDROBE RENDER ══════════
+    async function refreshWardrobe() {
+      const wardrobe = await getWardrobe();
+      const filtered = wardrobe.filter(item => item.gender === closetGender && (currentFilter === 'All' || item.occasion === currentFilter));
+      const grid = document.getElementById('wardrobe-grid');
+      const emptyState = document.getElementById('closet-empty');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+      grid.innerHTML = filtered.map((item, index) => `
+        <div class="item-card" style="animation-delay:${index * 0.03}s">
+          <div class="card-img-wrap">
+            <img src="${item.image}" alt="${item.name}" loading="lazy"/>
+            <button class="delete-btn" onclick="event.stopPropagation();deleteItem('${item.id}')">
+              <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-name">${item.name}</p>
+            <span class="tag ${tagClass(item.category)}">${item.category}</span>
+            <span class="tag tag-occ">${item.occasion}</span>
+          </div>
+        </div>`).join('');
+      updateItemCount();
+    }
+    function setClosetGender(gender, button) { closetGender = gender; document.querySelectorAll('#closet-gender-bar .gender-tab').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); refreshWardrobe(); }
+    function setFilter(filter, button) { currentFilter = filter; document.querySelectorAll('#filter-bar .pill').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); refreshWardrobe(); }
+
+    // ══════════ COLOR HARMONY ══════════
+    const HARMONY = { Bright: ['Neutral', 'Dark', 'Pattern'], Dark: ['Neutral', 'Bright', 'Pattern'], Neutral: ['Neutral', 'Dark', 'Bright', 'Pattern'], Pattern: ['Neutral', 'Dark'] };
+    function pickHarmonious(items, ref) {
+      if (!ref || !items.length) return items[Math.floor(Math.random() * items.length)] || null;
+      for (const pattern of (HARMONY[ref] || [])) {
+        const pool = items.filter(item => item.color === pattern);
+        if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
+      }
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    // ══════════ OUTFIT GENERATION ══════════
+    async function generateOutfit(occasion, gender) {
+      const wardrobe = await getWardrobe();
+      const pool = wardrobe.filter(item => item.occasion === occasion && item.gender === gender);
+      const tops = pool.filter(item => ['top', 'outer'].includes(item.catType));
+      const bottoms = pool.filter(item => item.catType === 'bottom');
+      const feet = pool.filter(item => item.catType === 'foot');
+      const full = pool.filter(item => item.catType === 'full');
+      const acc = pool.filter(item => item.catType === 'acc');
+      if (full.length && feet.length) {
+        const fullLook = full[Math.floor(Math.random() * full.length)];
+        return { top: fullLook, bottom: null, foot: pickHarmonious(feet, fullLook.color), acc: acc.length ? pickHarmonious(acc, fullLook.color) : null, mode: 'full' };
+      }
+      if (tops.length && bottoms.length && feet.length) {
+        const top = tops[Math.floor(Math.random() * tops.length)];
+        const bottom = pickHarmonious(bottoms, top.color);
+        const footwear = pickHarmonious(feet, bottom ? bottom.color : top.color);
+        return { top, bottom, foot: footwear, acc: acc.length ? pickHarmonious(acc, footwear ? footwear.color : top.color) : null, mode: 'std' };
+      }
+      return null;
+    }
+
+    // ══════════ SHUFFLE UI ══════════
+    function resetSlots() {
+      document.getElementById('outfit-slots').innerHTML = ['Top / Look', 'Bottom', 'Footwear'].map(label => `<div><p class="slot-label">${label}</p><div class="empty-slot"><span>${label}</span></div></div>`).join('');
+      document.getElementById('outfit-info').style.display = 'none';
+      document.getElementById('shuffle-empty').style.display = 'none';
+      document.getElementById('heart-btn').style.display = 'none';
+    }
+    function renderSlots(outfit) {
+      const slots = document.getElementById('outfit-slots');
+      const info = document.getElementById('outfit-info');
+      const tags = document.getElementById('outfit-tags');
+      const emptyState = document.getElementById('shuffle-empty');
+      const heartButton = document.getElementById('heart-btn');
+      if (!outfit) { resetSlots(); return; }
+      heartButton.style.display = 'flex';
+      const items = outfit.mode === 'full'
+        ? [{ l: 'Full Look', i: outfit.top }, { l: 'Footwear', i: outfit.foot }, { l: outfit.acc ? 'Accessory' : '', i: outfit.acc }]
+        : [{ l: 'Top', i: outfit.top }, { l: 'Bottom', i: outfit.bottom }, { l: 'Footwear', i: outfit.foot }];
+      slots.innerHTML = items.map(({ l, i }) => i
+        ? `<div><p class="slot-label">${l}</p><div class="outfit-slot"><img src="${i.image}" alt="${i.name}" loading="lazy"/><div class="slot-info"><p class="sn">${i.name}</p><span class="tag ${tagClass(i.category)}">${i.category}</span></div></div></div>`
+        : `<div><p class="slot-label">${l || ''}</p><div class="empty-slot"><span>—</span></div></div>`).join('');
+      tags.innerHTML = `<span class="tag tag-occ">${selectedOccasion}</span><span class="tag tag-full">${outfit.mode === 'full' ? 'Full Outfit' : 'Mix & Match'}</span><span class="tag tag-top">${shuffleGender}</span>`;
+      info.style.display = 'flex';
+      emptyState.style.display = 'none';
+      currentOutfit = outfit;
+      document.getElementById('heart-icon').setAttribute('fill', 'none');
+      document.getElementById('heart-icon').setAttribute('stroke', 'currentColor');
+    }
+    async function doShuffle() {
+      const button = document.getElementById('shuffle-btn');
+      button.disabled = true;
+      button.textContent = 'Shuffling…';
+      await sleep(200);
+      const outfit = await generateOutfit(selectedOccasion, shuffleGender);
+      if (!outfit) {
+        resetSlots();
+        document.getElementById('shuffle-empty-msg').textContent = `Add items for "${shuffleGender}" — "${selectedOccasion}" occasion.`;
+        document.getElementById('shuffle-empty').style.display = 'block';
+      } else {
+        renderSlots(outfit);
+      }
+      button.disabled = false;
+      button.textContent = 'Shuffle Outfit ↻';
+    }
+    function setOccasion(occasion, button) { selectedOccasion = occasion; document.querySelectorAll('#occ-bar .pill').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); resetSlots(); currentOutfit = null; }
+    function setShuffleGender(gender, button) { shuffleGender = gender; document.querySelectorAll('#shuffle-gender-bar .gender-tab').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); resetSlots(); currentOutfit = null; }
+    function setMode(mode, button) { outfitMode = mode; document.querySelectorAll('#mode-bar .pill').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); document.getElementById('solo-controls').style.display = mode === 'solo' ? 'block' : 'none'; document.getElementById('couple-controls').style.display = mode !== 'solo' ? 'block' : 'none'; if (mode !== 'solo') resetCpSlots(); }
+
+    // ══════════ COUPLE SHUFFLE ══════════
+    function resetCpSlots() {
+      const emptyHtml = '<div class="couple-slot" style="opacity:0.3;"><span style="font-size:0.45rem;color:var(--text-muted);">—</span></div>';
+      document.getElementById('his-slots').innerHTML = emptyHtml.repeat(3);
+      document.getElementById('her-slots').innerHTML = emptyHtml.repeat(3);
+      document.getElementById('cp-info').style.display = 'none';
+      document.getElementById('cp-heart-btn').style.display = 'none';
+    }
+    async function doCpShuffle() {
+      const button = document.getElementById('cp-shuffle-btn');
+      button.disabled = true;
+      button.textContent = 'Shuffling…';
+      const [hisOutfit, herOutfit] = await Promise.all([generateOutfit(selectedCpOccasion, 'Men'), generateOutfit(selectedCpOccasion, 'Women')]);
+      if (!hisOutfit && !herOutfit) {
+        resetCpSlots();
+        document.getElementById('cp-empty-msg').textContent = `Add Men's and Women's items for "${selectedCpOccasion}".`;
+        document.getElementById('cp-empty').style.display = 'block';
+        button.disabled = false;
+        button.textContent = 'Shuffle Both ↻';
+        return;
+      }
+      document.getElementById('cp-empty').style.display = 'none';
+      function renderCp(element, outfit) {
+        if (!outfit) {
+          element.innerHTML = '<div class="couple-slot" style="opacity:0.3;"><span style="font-size:0.45rem;color:var(--text-muted);">—</span></div>'.repeat(3);
+          return;
+        }
+        const items = outfit.mode === 'full' ? [outfit.top, outfit.foot, outfit.acc].filter(Boolean) : [outfit.top, outfit.bottom, outfit.foot].filter(Boolean);
+        element.innerHTML = items.map(item => `<div class="couple-slot"><img src="${item.image}" alt="${item.name}" loading="lazy"/></div>`).join('');
+      }
+      renderCp(document.getElementById('his-slots'), hisOutfit);
+      renderCp(document.getElementById('her-slots'), herOutfit);
+      const modeLabel = outfitMode === 'twin' ? '💞 Twinning' : '⚡ Contrast';
+      document.getElementById('cp-tags').innerHTML = `<span class="tag tag-occ">${selectedCpOccasion}</span><span class="tag tag-full">${modeLabel}</span>`;
+      document.getElementById('cp-info').style.display = 'flex';
+      document.getElementById('cp-heart-btn').style.display = 'flex';
+      currentCpOutfit = { his: hisOutfit, her: herOutfit, occ: selectedCpOccasion, mode: outfitMode };
+      button.disabled = false;
+      button.textContent = 'Shuffle Both ↻';
+    }
+    function setCpOccasion(occasion, button) { selectedCpOccasion = occasion; document.querySelectorAll('#cp-occ-bar .pill').forEach(tab => tab.classList.remove('active')); button.classList.add('active'); resetCpSlots(); }
+
+    // ══════════ SAVE OUTFITS ══════════
+    async function saveOutfit() {
+      if (!currentOutfit) { toast('Generate an outfit first.'); return; }
+      try {
+        await saveOutfitToDB({ type: 'solo', gender: shuffleGender, occasion: selectedOccasion, mode: 'solo', outfit_data: currentOutfit });
+        const icon = document.getElementById('heart-icon');
+        icon.setAttribute('fill', '#e8a0b4');
+        icon.setAttribute('stroke', '#e8a0b4');
+        icon.style.transform = 'scale(1.3)';
+        setTimeout(() => icon.style.transform = 'scale(1)', 400);
+        toast('♥ Look saved to Lookbook!');
+        updateLookbookCount();
+      } catch (error) {
+        toast('Error saving look.');
+      }
+    }
+    async function saveCpOutfit() {
+      if (!currentCpOutfit) { toast('Generate a couple outfit first.'); return; }
+      try {
+        await saveOutfitToDB({ type: 'couple', occasion: selectedCpOccasion, mode: outfitMode, outfit_data: currentCpOutfit });
+        toast('💞 Couple look saved!');
+        updateLookbookCount();
+      } catch (error) {
+        toast('Error saving look.');
+      }
+    }
+
+    // ══════════ LOOKBOOK ══════════
+    async function renderLookbook() {
+      const lookbook = await getLookbook();
+      updateLookbookCount();
+      renderSoloLookbook(lookbook.filter(entry => entry.type === 'solo'));
+      renderCoupleLookbook(lookbook.filter(entry => entry.type === 'couple'));
+    }
+    function renderSoloLookbook(entries) {
+      const grid = document.getElementById('lb-solo-grid');
+      const emptyState = document.getElementById('lb-solo-empty');
+      if (!entries.length) { grid.innerHTML = ''; emptyState.style.display = 'block'; return; }
+      emptyState.style.display = 'none';
+      grid.innerHTML = entries.map(entry => {
+        const outfit = entry.outfit_data;
+        const images = [outfit.top, outfit.bottom, outfit.foot].filter(Boolean);
+        return `<div class="look-card"><div class="look-imgs" style="grid-template-columns:repeat(${images.length},1fr);">${images.map(item => `<img src="${item.image}" alt="${item.name}"/>`).join('')}</div><div class="look-footer"><div><p class="look-title">${entry.gender} · ${entry.occasion}</p><p class="look-sub">${images.map(item => item.name).join(' · ')}</p><p class="look-sub" style="margin-top:2px;font-size:0.5rem;opacity:0.4;">${fmtDate(entry.saved_at)}</p></div><button class="btn-remove-sm" onclick="deleteLook('${entry.id}')">Remove</button></div></div>`;
+      }).join('');
+    }
+    function renderCoupleLookbook(entries) {
+      const grid = document.getElementById('lb-couple-grid');
+      const emptyState = document.getElementById('lb-couple-empty');
+      if (!entries.length) { grid.innerHTML = ''; emptyState.style.display = 'block'; return; }
+      emptyState.style.display = 'none';
+      grid.innerHTML = entries.map(entry => {
+        const data = entry.outfit_data;
+        const hisImages = [data.his?.top, data.his?.bottom, data.his?.foot].filter(Boolean);
+        const herImages = [data.her?.top, data.her?.bottom, data.her?.foot].filter(Boolean);
+        const modeLabel = data.mode === 'twin' ? '💞' : '⚡';
+        return `<div class="look-card" style="border-color:rgba(232,160,180,0.15);"><div style="display:grid;grid-template-columns:1fr 1fr;height:155px;overflow:hidden;"><div style="display:grid;grid-template-columns:repeat(${hisImages.length || 1},1fr);">${hisImages.map(item => `<img src="${item.image}" alt="" style="width:100%;height:155px;object-fit:cover;"/>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(${herImages.length || 1},1fr);border-left:2px solid rgba(232,160,180,0.2);">${herImages.map(item => `<img src="${item.image}" alt="" style="width:100%;height:155px;object-fit:cover;"/>`).join('')}</div></div><div class="look-footer"><div><p class="look-title">${modeLabel} ${entry.occasion} · <span class="mode-badge ${data.mode === 'twin' ? 'mode-twin' : 'mode-contrast'}">${data.mode === 'twin' ? 'Twinning' : 'Contrast'}</span></p><p class="look-sub">${fmtDate(entry.saved_at)}</p></div><button class="btn-remove-sm" onclick="deleteLook('${entry.id}')">Remove</button></div></div>`;
+      }).join('');
+    }
+    function setLookbookTab(tab, button) { lookbookTab = tab; document.querySelectorAll('#page-lookbook .pill').forEach(item => item.classList.remove('active')); button.classList.add('active'); document.getElementById('lb-solo-section').style.display = tab === 'solo' ? 'block' : 'none'; document.getElementById('lb-couple-section').style.display = tab === 'couple' ? 'block' : 'none'; }
+    async function deleteLook(id) { try { await deleteOutfitFromDB(id); await renderLookbook(); toast('Look removed.'); } catch (error) { toast('Error removing look.'); } }
+
+    // ══════════ DEMO SEED ══════════
+    async function seedDemo() {
+      const existing = await getWardrobe();
+      if (existing.length >= 8) { toast('Wardrobe already has items.'); return; }
+      const seeds = [
+        { n: 'White Oxford Shirt', g: 'Men', c: 'Shirt', ct: 'top', o: 'Formal', col: 'Neutral', bg: '#f5f0e8', ac: '#7c6a50', p: 'solid' },
+        { n: 'Navy Trousers', g: 'Men', c: 'Bottom', ct: 'bottom', o: 'Formal', col: 'Dark', bg: '#1e2a3a', ac: '#8ab0d0', p: 'solid' },
+        { n: 'Derby Shoes', g: 'Men', c: 'Footwear', ct: 'foot', o: 'Formal', col: 'Dark', bg: '#2c1810', ac: '#a0704a', p: 'solid' },
+        { n: 'Blue Denim Jacket', g: 'Men', c: 'Jacket', ct: 'outer', o: 'Casual', col: 'Bright', bg: '#1d4ed8', ac: '#93c5fd', p: 'solid' },
+        { n: 'Slim Chinos', g: 'Men', c: 'Bottom', ct: 'bottom', o: 'Casual', col: 'Neutral', bg: '#c8b99a', ac: '#8a7a6a', p: 'solid' },
+        { n: 'White Sneakers', g: 'Men', c: 'Footwear', ct: 'foot', o: 'Casual', col: 'Neutral', bg: '#f0eeea', ac: '#b0aa9e', p: 'dot' },
+        { n: 'Floral Midi Dress', g: 'Women', c: 'Dress', ct: 'full', o: 'Casual', col: 'Bright', bg: '#f9a8d4', ac: '#831843', p: 'floral' },
+        { n: 'Black Blazer', g: 'Women', c: 'Jacket', ct: 'outer', o: 'Work', col: 'Dark', bg: '#111827', ac: '#6b7280', p: 'solid' },
+        { n: 'Tailored Trousers', g: 'Women', c: 'Bottom', ct: 'bottom', o: 'Work', col: 'Dark', bg: '#374151', ac: '#9ca3af', p: 'solid' },
+        { n: 'White Block Heels', g: 'Women', c: 'Heels', ct: 'foot', o: 'Work', col: 'Neutral', bg: '#f8f8f6', ac: '#c0bbb4', p: 'dot' },
+        { n: 'Red Evening Dress', g: 'Women', c: 'Dress', ct: 'full', o: 'Party', col: 'Bright', bg: '#991b1b', ac: '#fca5a5', p: 'solid' },
+        { n: 'Gold Silk Saree', g: 'Women', c: 'Saree', ct: 'full', o: 'Wedding', col: 'Bright', bg: '#92400e', ac: '#fbbf24', p: 'stripe' },
+      ];
+      const rows = seeds.map(seed => ({
+        id: crypto.randomUUID(),
+        created_at: new Date().toISOString(),
+        name: seed.n,
+        gender: seed.g,
+        category: seed.c,
+        cat_type: seed.ct,
+        occasion: seed.o,
+        color: seed.col,
+        image_url: generateDemoSVG(seed.bg, seed.ac, seed.c, seed.p),
+        storage_path: null,
+      }));
+      appState.wardrobe.push(...rows);
+      saveState();
+      await refreshWardrobe();
+      updateItemCount();
+      toast('✦ Demo wardrobe seeded (Men + Women)');
+    }
+    function generateDemoSVG(bg, ac, cat, p) {
+      const ICONS = {
+        Top: `<path d="M8 4L4 8l2 0 0 12 12 0 0-12 2 0L16 4l-2 2Q12 8.5 10 6Z" fill="${ac}" opacity=".5"/>`,
+        Shirt: `<path d="M8 4L4 8l2 0 0 12 12 0 0-12 2 0L16 4l-2 2Q12 8.5 10 6Z" fill="${ac}" opacity=".5"/><line x1="12" y1="5.5" x2="12" y2="20" stroke="${ac}" stroke-width=".5" opacity=".3"/>`,
+        Jacket: `<path d="M7 3L3 8l4 1-1 12 12 0-1-12 4-1L17 3l-2 2Q12 7 10 5Z" fill="${ac}" opacity=".5"/><line x1="12" y1="5" x2="12" y2="21" stroke="${ac}" stroke-width=".7" opacity=".3"/>`,
+        Bottom: `<path d="M8 6 6 20l4 0 2-7 2 7 4 0L16 6Z" fill="${ac}" opacity=".5"/>`,
+        Dress: `<path d="M10 3Q12 2 14 3L17 8l-3 1 0 12-8 0 0-12L3 8Z" fill="${ac}" opacity=".55"/>`,
+        Saree: `<path d="M6 3 6 21l4 0 0-11Q15 14 18 21L18 3Q14 8 10 6L10 3Z" fill="${ac}" opacity=".55"/>`,
+        Heels: `<path d="M6 18Q6 14 10 14L16 14Q18 14 18 17L18 18L6 18ZM16 18 18 20 16 20Z" fill="${ac}" opacity=".5"/>`,
+        Footwear: `<path d="M5 14Q5 10 9 10L16 10Q19 10 19 13L19 15Q19 18 5 18ZM5 15 3 15 3 18 5 18" fill="${ac}" opacity=".5"/>`,
+      };
+      let patterns = '';
+      let patternRect = '';
+      if (p === 'stripe') {
+        patterns = `<defs><pattern id="pat" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${ac}" stroke-width="3" opacity=".2"/></pattern></defs>`;
+        patternRect = `<rect width="24" height="24" fill="url(#pat)"/>`;
+      } else if (p === 'dot') {
+        patterns = `<defs><pattern id="pat" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="2" cy="2" r=".9" fill="${ac}" opacity=".15"/></pattern></defs>`;
+        patternRect = `<rect width="24" height="24" fill="url(#pat)"/>`;
+      } else if (p === 'floral') {
+        patterns = `<defs><pattern id="pat" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="3" cy="3" r="2" fill="${ac}" opacity=".18"/><circle cx="0" cy="0" r="1" fill="${ac}" opacity=".08"/></pattern></defs>`;
+        patternRect = `<rect width="24" height="24" fill="url(#pat)"/>`;
+      }
+      return 'data:image/svg+xml;base64,' + btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 24 24">${patterns}<rect width="24" height="24" fill="${bg}"/>${patternRect}${ICONS[cat] || ICONS.Top}</svg>`);
+    }
+
+    // ══════════ MIGRATION ══════════
+    async function migrateLegacyData() {
+      const oldWard = localStorage.getItem('ss_ward_v3');
+      const oldLook = localStorage.getItem('ss_lbook_v3');
+      const oldFamily = localStorage.getItem('ss_fam');
+      if (!oldWard && !oldLook && !oldFamily) return;
+      let count = 0;
+      if (oldFamily) {
+        try {
+          const parsedFamily = JSON.parse(oldFamily);
+          const familyName = parsedFamily?.family_name || parsedFamily?.name || parsedFamily;
+          if (familyName) appState.householdName = familyName;
+        } catch {
+          if (typeof oldFamily === 'string' && oldFamily.trim()) appState.householdName = oldFamily.trim();
+        }
+      }
+      if (oldWard) {
+        try {
+          const items = JSON.parse(oldWard);
+          if (items.length > 0) {
+            const rows = items.map(item => ({
+              id: item.id || crypto.randomUUID(),
+              created_at: item.createdAt || new Date().toISOString(),
+              name: item.name,
+              gender: item.gender,
+              category: item.category,
+              cat_type: item.catType || CAT_TYPE_MAP[item.category] || 'top',
+              occasion: item.occasion || 'Casual',
+              color: item.color || 'Neutral',
+              image_url: item.image,
+              storage_path: null,
+            }));
+            appState.wardrobe.push(...rows);
+            count += rows.length;
+          }
+        } catch (error) {
+          console.error('Failed to migrate wardrobe data.', error);
+        }
+        localStorage.removeItem('ss_ward_v3');
+      }
+      if (oldLook) {
+        try {
+          const looks = JSON.parse(oldLook);
+          if (looks.length > 0) {
+            const rows = looks.map(entry => ({
+              id: entry.id || crypto.randomUUID(),
+              saved_at: entry.savedAt || entry.saved_at || new Date().toISOString(),
+              type: entry.type || 'solo',
+              gender: entry.gender || null,
+              occasion: entry.occasion || entry.occ || 'Casual',
+              mode: entry.mode || 'solo',
+              outfit_data: entry.outfit || entry,
+            }));
+            appState.lookbook.push(...rows);
+          }
+        } catch (error) {
+          console.error('Failed to migrate lookbook data.', error);
+        }
+        localStorage.removeItem('ss_lbook_v3');
+      }
+      LEGACY_KEYS.forEach(key => localStorage.removeItem(key));
+      saveState();
+      syncActiveMember();
+      if (count > 0) {
+        await refreshWardrobe();
+        await updateItemCount();
+        toast(`✦ Migrated ${count} items from your old wardrobe!`, 5000);
+      }
+    }
+
+    // ══════════ HELPERS ══════════
+    async function updateItemCount() { const wardrobe = await getWardrobe(); document.getElementById('item-count-badge').textContent = wardrobe.length; }
+    async function updateLookbookCount() { const lookbook = await getLookbook(); document.getElementById('lookbook-count').textContent = lookbook.length; }
+    function toast(message, duration = 3000) { const element = document.getElementById('toast'); element.textContent = message; element.classList.add('on'); setTimeout(() => element.classList.remove('on'), duration); }
+    function fmtDate(iso) { return new Date(iso).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }); }
+    function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    // ══════════ INIT ══════════
+    (async function init() {
+      const overlay = document.getElementById('loading-overlay');
+      await migrateLegacyData();
+      syncActiveMember();
+      overlay.classList.add('hidden');
+      setTimeout(() => overlay.remove(), 600);
+      if (appState.members.length && activeMember) {
+        document.getElementById('prof-screen').classList.remove('on');
+        document.getElementById('main-app').style.display = 'block';
+        updateHeader();
+        await refreshWardrobe();
+        await updateItemCount();
+        await updateLookbookCount();
+        resetSlots();
+        resetCpSlots();
+      } else {
+        await showProf();
+      }
+    })();
+  </script>
+</body>
+</html>

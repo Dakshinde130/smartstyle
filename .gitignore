@@ -1,0 +1,41 @@
+# ── Secrets / environment ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.*
+
+# ── User uploads / personal images (keep local, never publish) ──
+uploads/
+user-images/
+user_images/
+user-data/
+user_data/
+*.local.json
+
+# ── Dependencies (if a backend/frontend is ever added) ─
+node_modules/
+venv/
+.venv/
+
+# ── Build output ──────────────────────────────────────
+build/
+dist/
+__pycache__/
+*.pyc
+
+# ── Large model / binary files ────────────────────────
+*.zip
+*.tar.gz
+*.bin
+*.model
+*.onnx
+*.pt
+*.h5
+
+# ── OS / editor cruft ─────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
