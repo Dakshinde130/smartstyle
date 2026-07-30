@@ -31,11 +31,11 @@ No build step and no dependencies to install. Just open the file:
 
 ```
 # Option 1: double-click
-smartstyle.html
+index.html
 
 # Option 2: serve locally (any static server works)
 python -m http.server 8000
-# then visit http://localhost:8000/smartstyle.html
+# then visit http://localhost:8000/
 ```
 
 An internet connection is only used to load Google Fonts for styling — the app
@@ -53,7 +53,7 @@ SmartStyle is intentionally local-only:
 
 ## Tech stack
 
-- A single self-contained `smartstyle.html` — HTML, inline CSS, and vanilla
+- A single self-contained `index.html` — HTML, inline CSS, and vanilla
   JavaScript. No frameworks, no build tooling, no package manager.
 - Persistence via `localStorage` (with migration from older data keys).
 - Outfit suggestions are generated locally from your tagged wardrobe — there are
@@ -63,7 +63,7 @@ SmartStyle is intentionally local-only:
 ## Project structure
 
 ```
-smartstyle.html   # the entire application
+index.html   # the entire application
 .gitignore
 README.md
 ```
